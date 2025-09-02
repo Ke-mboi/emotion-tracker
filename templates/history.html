@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Past Journal Entries</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <h2>Past Journal Entries</h2>
+  <p><a href="/">⬅ Back to Tracker</a></p>
+
+  <table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+      <th>Time</th>
+      <th>Text</th>
+      <th>Emotion</th>
+      <th>Confidence (%)</th>
+    </tr>
+    {% for entry in entries %}
+    <tr>
+      <td>{{ entry.created_at }}</td>
+      <td>{{ entry.text }}</td>
+      <td>{{ entry.emotion }}</td>
+      <td>{{ entry.confidence }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* static/style.css or inside <style> in <head> */
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #f9f9fb;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1, h2 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+a {
+  color: #2980b9;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+  margin-bottom: 15px;
+  font-family: inherit;
+}
+
+textarea:focus {
+  border-color: #2980b9;
+  outline: none;
+}
+
+button {
+  background: #2980b9;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background: #1c5980;
+}
+
+#result {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  min-height: 1.5em;
+  color: #27ae60;
+}
+
+canvas {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+  max-width: 600px;
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  form, canvas {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emotion Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <h2>Emotion Tracker</h2>
+  <p><a href="/history_page">📜 View Past Journal Entries</a></p>
+
+  <!-- Form to enter text -->
+  <form id="analyzeForm">
+    <label for="text">Enter your journal text:</label><br>
+    <textarea id="text" rows="4" cols="50" placeholder="Write something..."></textarea><br><br>
+    <button type="submit">Analyze Emotion</button>
+  </form>
+
+  <h3>Latest Result:</h3>
+  <pre id="result"></pre>
+
+  <h3>Mood Trends:</h3>
+  <canvas id="moodChart" width="600" height="300"></canvas>
+
+  <script>
+    const form = document.getElementById("analyzeForm");
+    const resultBox = document.getElementById("result");
+    const ctx = document.getElementById("moodChart").getContext("2d");
+
+    // Data arrays
+    let chartLabels = [];
+    let chartData = [];
+    let pointColors = [];
+
+    // Function to determine color by emotion
+    function getColor(emotion) {
+      if (!emotion) return 'gray';
+      emotion = emotion.toLowerCase();
+      if (emotion.includes("pos") || emotion.includes("happy") || emotion.includes("joy")) return "green";
+      if (emotion.includes("neg") || emotion.includes("sad") || emotion.includes("angry") || emotion.includes("fear")) return "red";
+      return "gray";
+    }
+
+    // Create Chart.js line chart
+    let chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: chartLabels,
+        datasets: [{
+          label: 'Confidence (%) of Emotion',
+          data: chartData,
+          borderColor: 'blue',
+          fill: false,
+          pointBackgroundColor: pointColors,
+          pointRadius: 6
+        }]
+      },
+      options: {
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+
+    // Load history from backend
+    async function loadHistory() {
+      const response = await fetch("/history");
+      const rows = await response.json();
+
+      chartLabels.length = 0;
+      chartData.length = 0;
+      pointColors.length = 0;
+
+      rows.forEach(r => {
+        chartLabels.push(new Date(r.created_at).toLocaleTimeString());
+        chartData.push(parseFloat(r.confidence));
+        pointColors.push(getColor(r.emotion));
+      });
+
+      chart.update();
+    }
+
+    window.onload = loadHistory;
+
+    // Submit new text
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = document.getElementById("text").value.trim();
+      if (!text) return alert("Please enter some text");
+
+      const response = await fetch("/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+
+      const data = await response.json();
+
+      // Show latest result
+      resultBox.textContent = 
+        `Text: ${data.text}\nDominant Emotion: ${data.dominant}\nConfidence: ${data.confidence}%`;
+
+      // Add new point to chart
+      const timestamp = new Date().toLocaleTimeString();
+      chartLabels.push(timestamp);
+      chartData.push(parseFloat(data.confidence));
+      pointColors.push(getColor(data.dominant));
+
+      chart.update();
+    });
+  </script>
+</body>
+</html>
